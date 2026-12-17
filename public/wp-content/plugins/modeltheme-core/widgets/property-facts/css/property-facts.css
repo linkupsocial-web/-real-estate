@@ -1,0 +1,122 @@
+/* MT - Property Facts (Residhora) */
+.mtfe-pf {
+    --mtfe-pf-value: #16191D;
+    --mtfe-pf-label: #5C6066;
+    --mtfe-pf-line: rgba(22, 25, 29, 0.14);
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    border-top: 1px solid var(--mtfe-pf-line);
+    border-bottom: 1px solid var(--mtfe-pf-line);
+}
+
+.mtfe-pf__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 34px 28px;
+    border-left: 1px solid var(--mtfe-pf-line);
+}
+
+.mtfe-pf__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.mtfe-pf__value { order: 1; }
+.mtfe-pf__label { order: 2; }
+.mtfe-pf__note { order: 3; }
+.mtfe-pf--label-above .mtfe-pf__label { order: 0; }
+
+.mtfe-pf__label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--mtfe-pf-label);
+}
+
+.mtfe-pf__value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(30px, 2.9vw, 44px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--mtfe-pf-value);
+    font-variant-numeric: lining-nums;
+}
+
+.mtfe-pf__prefix {
+    margin-right: 2px;
+    font-size: 0.62em;
+    align-self: flex-start;
+    margin-top: 0.12em;
+}
+
+.mtfe-pf__unit {
+    margin-left: 8px;
+    font-family: var(--mtfe-site-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--mtfe-pf-label);
+}
+
+.mtfe-pf__note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--mtfe-pf-label);
+}
+
+@media (max-width: 1024px) {
+    .mtfe-pf__item {
+        padding: 28px 18px;
+    }
+}
+
+/* phones: two-column grid, every fact stays visible */
+@media (max-width: 767px) {
+    .mtfe-pf {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 0;
+    }
+    .mtfe-pf__item,
+    .mtfe-pf__item:first-child {
+        padding: 22px 0 22px 18px;
+        border-left: 1px solid var(--mtfe-pf-line);
+        border-bottom: 1px solid var(--mtfe-pf-line);
+    }
+    .mtfe-pf__item:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+    }
+    /* first fact (usually the price) spans both columns */
+    .mtfe-pf__item:first-child {
+        grid-column: 1 / -1;
+        padding-left: 0;
+        border-left: 0;
+    }
+    .mtfe-pf__item:nth-child(n + 2):nth-child(even) {
+        padding-left: 0;
+        border-left: 0;
+    }
+    .mtfe-pf__item:nth-child(n + 2):nth-child(odd) {
+        padding-left: 18px;
+        border-left: 1px solid var(--mtfe-pf-line);
+    }
+    .mtfe-pf__value {
+        font-size: 30px;
+    }
+    .mtfe-pf__item:first-child .mtfe-pf__value {
+        font-size: 38px;
+    }
+}

@@ -1,0 +1,63 @@
+/**
+ * Pristine off-canvas: body.mtfe-off-canvas-active (see theme custom.js / elementor-widgets.js).
+ * Same black scrim as .mtfe-off-canvas-overlay (rgba(0, 0, 0, 0.85)).
+ *
+ * Hero: scrim only on .mtfe-residhora-hero__main so the desktop sidebar column stays clear.
+ * Off-canvas drawer: no scrim on Residhora widgets inside .mtfe-off-canvas-panel.
+ */
+body.mtfe-off-canvas-active .elementor-widget[class*="elementor-widget-mtfe-residhora"]:not(.elementor-widget-mtfe-residhora-hero) {
+	position: relative;
+}
+
+body.mtfe-off-canvas-active .elementor-widget[class*="elementor-widget-mtfe-residhora"]:not(.elementor-widget-mtfe-residhora-hero)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.85);
+	pointer-events: none;
+	z-index: 99990;
+	opacity: 1;
+	transition: opacity 0.4s ease;
+}
+
+body.mtfe-off-canvas-active .elementor-widget-mtfe-residhora-hero .mtfe-residhora-hero__main {
+	position: relative;
+}
+
+body.mtfe-off-canvas-active .elementor-widget-mtfe-residhora-hero .mtfe-residhora-hero__main::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.85);
+	pointer-events: none;
+	z-index: 99990;
+	opacity: 1;
+	transition: opacity 0.4s ease;
+}
+
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel .elementor-widget[class*="elementor-widget-mtfe-residhora"] {
+	position: static;
+}
+
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel .elementor-widget[class*="elementor-widget-mtfe-residhora"]::after,
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel .elementor-widget-mtfe-residhora-hero .mtfe-residhora-hero__main::after {
+	content: none;
+	display: none;
+}
+
+/*
+ * Residhora widget dim layer uses z-index 99990. Keep the whole off-canvas stack above it so
+ * .mtfe-off-canvas-content (drawer) stays visible and clickable when open.
+ */
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel {
+	z-index: 1000000 !important;
+	isolation: isolate;
+}
+
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel .mtfe-off-canvas-overlay {
+	z-index: 1;
+}
+
+body.mtfe-off-canvas-active .mtfe-off-canvas-panel .mtfe-off-canvas-content {
+	z-index: 2;
+}

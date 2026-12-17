@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 638" width="920" height="638" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif">
+<title>The Linden Residence, Ground Floor plan</title>
+<rect width="920" height="638" fill="#FFFFFF"/>
+<rect x="40" y="420" width="528" height="108" fill="#EFEBE4" stroke="#5C6066" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="304.0" y="479.0" text-anchor="middle" font-size="14" letter-spacing="2" fill="#5C6066">TERRACE</text>
+<rect x="40" y="60" width="168" height="120" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="208" y="60" width="144" height="120" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="352" y="60" width="144" height="168" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="496" y="60" width="72" height="96" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="496" y="156" width="72" height="72" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="568" y="60" width="72" height="168" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="640" y="60" width="240" height="168" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="40" y="180" width="312" height="240" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="352" y="228" width="216" height="192" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="568" y="228" width="216" height="192" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="784" y="228" width="96" height="192" fill="#FFFFFF" stroke="#16191D" stroke-width="3"/>
+<rect x="604" y="354.0" width="144" height="36" rx="0" fill="none" stroke="#5C6066" stroke-width="1.5"/>
+<rect x="97.0" y="102.0" width="54.0" height="42" fill="#FFFFFF"/>
+<text x="124.0" y="120.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16191D">Study</text>
+<text x="124.0" y="138.0" text-anchor="middle" font-size="11" fill="#5C6066">14′ × 10′</text>
+<line x1="220" y1="66" x2="220" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="232" y1="66" x2="232" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="244" y1="66" x2="244" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="256" y1="66" x2="256" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="268" y1="66" x2="268" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="280" y1="66" x2="280" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="292" y1="66" x2="292" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="304" y1="66" x2="304" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="316" y1="66" x2="316" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="328" y1="66" x2="328" y2="174" stroke="#5C6066" stroke-width="1"/>
+<line x1="340" y1="66" x2="340" y2="174" stroke="#5C6066" stroke-width="1"/>
+<rect x="253.0" y="102.0" width="54.0" height="42" fill="#FFFFFF"/>
+<text x="280.0" y="120.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16191D">Stair</text>
+<text x="280.0" y="138.0" text-anchor="middle" font-size="11" fill="#5C6066">12′ × 10′</text>
+<rect x="367.0" y="123.0" width="114.0" height="48" fill="#FFFFFF"/>
+<text x="424.0" y="144.0" text-anchor="middle" font-size="17" font-weight="700" fill="#16191D">Entry Hall</text>
+<text x="424.0" y="165.0" text-anchor="middle" font-size="14" fill="#5C6066">12′ × 14′</text>
+<rect x="504.4" y="92.0" width="55.199999999999996" height="38" fill="#FFFFFF"/>
+<text x="532.0" y="108.0" text-anchor="middle" font-size="12" font-weight="700" fill="#16191D">Powder</text>
+<text x="532.0" y="124.0" text-anchor="middle" font-size="9" fill="#5C6066">6′ × 8′</text>
+<rect x="508.0" y="176.0" width="48.0" height="38" fill="#FFFFFF"/>
+<text x="532.0" y="192.0" text-anchor="middle" font-size="12" font-weight="700" fill="#16191D">Coats</text>
+<text x="532.0" y="208.0" text-anchor="middle" font-size="9" fill="#5C6066">6′ × 6′</text>
+<rect x="572.8" y="126.0" width="62.4" height="42" fill="#FFFFFF"/>
+<text x="604.0" y="144.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16191D">Pantry</text>
+<text x="604.0" y="162.0" text-anchor="middle" font-size="11" fill="#5C6066">6′ × 14′</text>
+<rect x="723.4" y="123.0" width="73.19999999999999" height="48" fill="#FFFFFF"/>
+<text x="760.0" y="144.0" text-anchor="middle" font-size="17" font-weight="700" fill="#16191D">Garage</text>
+<text x="760.0" y="165.0" text-anchor="middle" font-size="14" fill="#5C6066">20′ × 14′</text>
+<rect x="133.9" y="279.0" width="124.2" height="48" fill="#FFFFFF"/>
+<text x="196.0" y="300.0" text-anchor="middle" font-size="17" font-weight="700" fill="#16191D">Living Room</text>
+<text x="196.0" y="321.0" text-anchor="middle" font-size="14" fill="#5C6066">26′ × 20′</text>
+<rect x="423.4" y="303.0" width="73.19999999999999" height="48" fill="#FFFFFF"/>
+<text x="460.0" y="324.0" text-anchor="middle" font-size="17" font-weight="700" fill="#16191D">Dining</text>
+<text x="460.0" y="345.0" text-anchor="middle" font-size="14" fill="#5C6066">18′ × 16′</text>
+<rect x="634.3" y="303.0" width="83.39999999999999" height="48" fill="#FFFFFF"/>
+<text x="676.0" y="324.0" text-anchor="middle" font-size="17" font-weight="700" fill="#16191D">Kitchen</text>
+<text x="676.0" y="345.0" text-anchor="middle" font-size="14" fill="#5C6066">18′ × 16′</text>
+<rect x="792.4" y="306.0" width="79.2" height="42" fill="#FFFFFF"/>
+<text x="832.0" y="324.0" text-anchor="middle" font-size="14" font-weight="700" fill="#16191D">Scullery</text>
+<text x="832.0" y="342.0" text-anchor="middle" font-size="11" fill="#5C6066">8′ × 16′</text>
+<rect x="40" y="60" width="840" height="360" fill="none" stroke="#16191D" stroke-width="9"/>
+<line x1="40" y1="420" x2="568" y2="420" stroke="#FFFFFF" stroke-width="7"/>
+<line x1="40" y1="420" x2="568" y2="420" stroke="#2C4A6B" stroke-width="2"/>
+<line x1="40" y1="423" x2="568" y2="423" stroke="#2C4A6B" stroke-width="1"/>
+<line x1="40" y1="417" x2="568" y2="417" stroke="#2C4A6B" stroke-width="1"/>
+<line x1="40" y1="180" x2="40" y2="420" stroke="#FFFFFF" stroke-width="7"/>
+<line x1="40" y1="180" x2="40" y2="420" stroke="#2C4A6B" stroke-width="2"/>
+<line x1="43" y1="180" x2="43" y2="420" stroke="#2C4A6B" stroke-width="1"/>
+<line x1="37" y1="180" x2="37" y2="420" stroke="#2C4A6B" stroke-width="1"/>
+<g transform="translate(860 34)"><circle r="16" fill="none" stroke="#16191D" stroke-width="1.5"/><path d="M0 -12 L6 8 L0 4 L-6 8 Z" fill="#16191D"/><text y="-22" text-anchor="middle" font-size="11" font-weight="700" fill="#16191D">N</text></g>
+<text x="460.0" y="574" text-anchor="middle" font-size="12" letter-spacing="3" fill="#2C4A6B">PUGET SOUND · WATER VIEW</text>
+<g font-size="11" fill="#5C6066"><line x1="40" y1="608" x2="280" y2="608" stroke="#16191D" stroke-width="2"/><line x1="40" y1="603" x2="40" y2="613" stroke="#16191D" stroke-width="1.5"/><line x1="100" y1="603" x2="100" y2="613" stroke="#16191D" stroke-width="1.5"/><line x1="160" y1="603" x2="160" y2="613" stroke="#16191D" stroke-width="1.5"/><line x1="220" y1="603" x2="220" y2="613" stroke="#16191D" stroke-width="1.5"/><line x1="280" y1="603" x2="280" y2="613" stroke="#16191D" stroke-width="1.5"/><text x="290" y="612">20 ft</text></g>
+<g fill="#5C6066" font-size="11"><line x1="690" y1="604" x2="714" y2="604" stroke="#2C4A6B" stroke-width="3"/><text x="722" y="608">Floor-to-ceiling glass</text></g>
+</svg>

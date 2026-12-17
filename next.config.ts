@@ -1,17 +1,14 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
+import { readdirSync } from "node:fs";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+const config: NextConfig = {
+  async rewrites() {
+    return readdirSync("public", { recursive: true, encoding: "utf8" })
+      .filter(file => file.endsWith(".html"))
+      .map(file => {
+        const path = "/" + file.replaceAll("\\", "/");
+        return { source: path === "/home.html" ? "/" : path.slice(0,-5), destination: path };
+      });
   },
 };
-
-export default nextConfig;
+export default config;

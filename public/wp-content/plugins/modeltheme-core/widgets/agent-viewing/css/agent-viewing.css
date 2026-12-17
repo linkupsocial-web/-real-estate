@@ -1,0 +1,184 @@
+/* MT - Agent & Viewing Request (Residhora) — for dark section backgrounds */
+.mtfe-av {
+    --mtfe-av-heading: #F5F2ED;
+    --mtfe-av-text: rgba(245, 242, 237, 0.76);
+    --mtfe-av-accent: #B9C8D8;
+    --mtfe-av-line: rgba(245, 242, 237, 0.16);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+}
+
+.mtfe-av__figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #22272C;
+}
+
+.mtfe-av .mtfe-av__figure .mtfe-av__img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.mtfe-av__id {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 64px 24px 22px;
+    background: linear-gradient(to top, rgba(14, 16, 19, 0.88), transparent);
+}
+
+.mtfe-av__name {
+    font-family: "Bodoni Moda", serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #F5F2ED;
+}
+
+.mtfe-av__role {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: rgba(245, 242, 237, 0.8);
+}
+
+.mtfe-av__intro {
+    margin: 24px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--mtfe-av-text);
+}
+
+.elementor-widget-mtfe-agent-viewing .mtfe-av__contact {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--mtfe-av-line);
+}
+
+.mtfe-av__contact li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--mtfe-av-line);
+    font-size: 15px;
+    color: var(--mtfe-av-text);
+}
+
+.mtfe-av__contact svg {
+    flex: none;
+    color: var(--mtfe-av-accent);
+}
+
+.mtfe-av__contact a {
+    color: var(--mtfe-av-heading);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.mtfe-av__contact a:hover,
+.mtfe-av__contact a:focus-visible {
+    border-bottom-color: currentColor;
+}
+
+.mtfe-av__kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mtfe-av-accent);
+}
+
+.elementor-widget-mtfe-agent-viewing .mtfe-av__heading {
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(38px, 4.2vw, 60px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    color: var(--mtfe-av-heading);
+}
+
+.mtfe-av__lead {
+    margin: 18px 0 0;
+    max-width: 34em;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--mtfe-av-text);
+}
+
+.mtfe-av__confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--mtfe-av-line);
+    border-left: 3px solid var(--mtfe-av-accent);
+    border-radius: 0 2px 2px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--mtfe-av-heading);
+}
+
+.mtfe-av__confirm svg {
+    flex: none;
+    margin-top: 1px;
+    color: var(--mtfe-av-accent);
+}
+
+.mtfe-av__form {
+    margin-top: 32px;
+}
+
+.mtfe-av__form .wpcf7-response-output {
+    color: var(--mtfe-av-heading);
+}
+
+@media (max-width: 1024px) {
+    .mtfe-av {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .mtfe-av__agent {
+        display: grid;
+        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+        column-gap: 32px;
+        align-items: start;
+    }
+    .mtfe-av__figure {
+        grid-row: span 2;
+    }
+    .mtfe-av__intro {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .mtfe-av__agent {
+        display: block;
+    }
+    .mtfe-av__intro {
+        margin-top: 20px;
+    }
+    .elementor-widget-mtfe-agent-viewing .mtfe-av__heading {
+        font-size: 34px !important;
+    }
+    .mtfe-av__name {
+        font-size: 26px;
+    }
+}

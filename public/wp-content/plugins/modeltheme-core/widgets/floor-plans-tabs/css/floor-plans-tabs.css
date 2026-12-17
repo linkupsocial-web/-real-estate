@@ -1,0 +1,366 @@
+/* MT - Floor Plan Viewer (Residhora) — sits on a pale-stone section background */
+.mtfe-fpt {
+    --mtfe-fpt-heading: #16191D;
+    --mtfe-fpt-text: #41464C;
+    --mtfe-fpt-accent: #2C4A6B;
+    --mtfe-fpt-plan-bg: #FFFFFF;
+    --mtfe-fpt-line: rgba(22, 25, 29, 0.14);
+}
+
+.mtfe-fpt__head {
+    max-width: 720px;
+    margin: 0 auto clamp(32px, 4vw, 48px);
+    text-align: center;
+}
+
+.mtfe-fpt__kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mtfe-fpt-accent);
+}
+
+.elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__title {
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    color: var(--mtfe-fpt-heading);
+}
+
+.mtfe-fpt__intro {
+    margin: 18px auto 0;
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--mtfe-fpt-text);
+}
+
+.mtfe-fpt__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto clamp(28px, 3vw, 44px);
+    padding: 4px;
+    border: 1px solid var(--mtfe-fpt-line);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__tab {
+    flex: none;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--mtfe-fpt-heading);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__tab:hover {
+    background: rgba(22, 25, 29, 0.06);
+}
+
+.elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__tab[aria-selected="true"] {
+    background: var(--mtfe-fpt-heading);
+    color: #FFFFFF;
+}
+
+.mtfe-fpt__tab:focus-visible,
+.mtfe-fpt__panel:focus-visible,
+.mtfe-fpt__btn:focus-visible {
+    outline: 2px solid var(--mtfe-fpt-accent);
+    outline-offset: 3px;
+}
+
+.mtfe-fpt__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+}
+
+.mtfe-fpt__panel + .mtfe-fpt__panel {
+    margin-top: 48px;
+}
+
+.mtfe-fpt.is-js .mtfe-fpt__panel {
+    margin-top: 0;
+}
+
+.mtfe-fpt.is-js .mtfe-fpt__panel:not(.is-active) {
+    display: none;
+}
+
+.mtfe-fpt.is-js .mtfe-fpt__panel.is-active {
+    animation: mtfe-fpt-in 0.45s ease both;
+}
+
+@keyframes mtfe-fpt-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+.mtfe-fpt__plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 2.5vw, 36px);
+    border: 1px solid var(--mtfe-fpt-line);
+    border-radius: 2px;
+    background: var(--mtfe-fpt-plan-bg);
+}
+
+.mtfe-fpt__plan-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__level {
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(28px, 2.6vw, 38px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--mtfe-fpt-heading);
+}
+
+.mtfe-fpt__area {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--mtfe-fpt-accent);
+}
+
+.mtfe-fpt__rooms-title {
+    margin: 28px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mtfe-fpt-text);
+}
+
+.mtfe-fpt__rooms {
+    margin: 0;
+    border-top: 1px solid var(--mtfe-fpt-line);
+}
+
+.mtfe-fpt__room {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--mtfe-fpt-line);
+    font-size: 15px;
+}
+
+.mtfe-fpt__room dt {
+    margin: 0;
+    color: var(--mtfe-fpt-heading);
+}
+
+.mtfe-fpt__room dd {
+    margin: 0;
+    color: var(--mtfe-fpt-text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mtfe-fpt__details {
+    margin: 20px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--mtfe-fpt-text);
+}
+
+.mtfe-fpt__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.mtfe-fpt__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1px solid var(--mtfe-fpt-heading);
+    border-radius: 4px;
+    background: var(--mtfe-fpt-heading);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.mtfe-fpt__btn:hover {
+    background: var(--mtfe-fpt-accent);
+    border-color: var(--mtfe-fpt-accent);
+    color: #FFFFFF;
+}
+
+.mtfe-fpt__btn--ghost {
+    background: transparent;
+    color: var(--mtfe-fpt-heading);
+}
+
+/* full-screen plan viewer */
+html.mtfe-fpt-open {
+    overflow: hidden;
+}
+
+.mtfe-fpt__viewer {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #FFFFFF;
+    color: #16191D;
+}
+
+.mtfe-fpt__viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.mtfe-fpt__viewer::backdrop {
+    background: rgba(14, 16, 19, 0.6);
+}
+
+.mtfe-fpt__vbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(22, 25, 29, 0.12);
+    background: #F5F2ED;
+}
+
+.mtfe-fpt__vtitle {
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: 20px;
+}
+
+.mtfe-fpt__vtools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mtfe-fpt__vzoom {
+    min-width: 48px;
+    font-size: 13px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.mtfe-fpt__viewer .mtfe-fpt__vbtn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(22, 25, 29, 0.2);
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: #16191D;
+    cursor: pointer;
+}
+
+.mtfe-fpt__viewer .mtfe-fpt__vbtn:hover {
+    border-color: #16191D;
+}
+
+.mtfe-fpt__viewer .mtfe-fpt__vbtn:focus-visible,
+.mtfe-fpt__stage:focus-visible {
+    outline: 2px solid #2C4A6B;
+    outline-offset: 2px;
+}
+
+.mtfe-fpt__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 24px;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+}
+
+.mtfe-fpt__stage.is-zoomed {
+    display: block;
+}
+
+.mtfe-fpt__stage.is-dragging {
+    cursor: grabbing;
+}
+
+.mtfe-fpt__vimg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.mtfe-fpt__stage.is-zoomed .mtfe-fpt__vimg {
+    max-width: none;
+    max-height: none;
+}
+
+@media (max-width: 1024px) {
+    .mtfe-fpt__panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__title {
+        font-size: 34px !important;
+    }
+    .mtfe-fpt__tabs {
+        width: 100%;
+    }
+    .elementor-widget-mtfe-floor-plans-tabs .mtfe-fpt__tab {
+        flex: 1 0 auto;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+    .mtfe-fpt__actions .mtfe-fpt__btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+    .mtfe-fpt__vtitle {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-fpt.is-js .mtfe-fpt__panel.is-active {
+        animation: none;
+    }
+}

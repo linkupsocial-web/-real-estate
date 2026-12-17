@@ -1,0 +1,459 @@
+/* MT - Residence Hero (Residhora) */
+.mtfe-rh {
+    --mtfe-rh-height: 88vh;
+    --mtfe-rh-shade: 0.72;
+    --mtfe-rh-shade-color: #0E1013;
+    --mtfe-rh-text: #F5F2ED;
+    --mtfe-rh-label: #D3DEE8;
+    --mtfe-rh-btn-bg: #F5F2ED;
+    --mtfe-rh-btn-text: #16191D;
+    --mtfe-rh-btn-bg-hover: #2C4A6B;
+    --mtfe-rh-btn-text-hover: #FFFFFF;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: var(--mtfe-rh-height);
+    min-height: 560px;
+    overflow: hidden;
+    background: #16191D;
+    color: var(--mtfe-rh-text);
+    isolation: isolate;
+}
+
+.mtfe-rh__media,
+.mtfe-rh__shade {
+    position: absolute;
+    inset: 0;
+}
+
+.mtfe-rh__media {
+    z-index: -2;
+}
+
+.mtfe-rh__media picture,
+.mtfe-rh__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* slides: stacked, only the active one shows (the cut-out slices animate on top of it) */
+.mtfe-rh__slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.mtfe-rh__slide.is-active {
+    opacity: 1;
+}
+
+.mtfe-rh__slide.is-incoming {
+    z-index: 1;
+    opacity: 1;
+    animation: mtfe-rh-crossfade 1.4s ease both;
+}
+
+@keyframes mtfe-rh-crossfade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* architectural cut-outs: vertical slices of the next photo slide into place one after another */
+.mtfe-rh__cut {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mtfe-rh__cut-slice {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    transform: translateY(101%);
+    transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1);
+    box-shadow: -1px 0 0 rgba(245, 242, 237, 0.18);
+}
+
+.mtfe-rh__cut-slice.from-top {
+    transform: translateY(-101%);
+}
+
+.mtfe-rh__cut.is-go .mtfe-rh__cut-slice {
+    transform: translateY(0);
+}
+
+.elementor-widget-mtfe-residence-hero .mtfe-rh__cut-slice img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+/* slow zoom on the active photo (restarted by the script for each photo) */
+.mtfe-rh__img.is-kb {
+    animation: mtfe-rh-kb calc(var(--mtfe-rh-interval, 7000ms) + 2500ms) linear both;
+    transform-origin: 60% 55%;
+}
+
+@keyframes mtfe-rh-kb {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+.mtfe-rh .mtfe-rh__media .mtfe-rh__img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.mtfe-rh__placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #2C4A6B 0%, #16191D 70%);
+}
+
+/* soft dark gradient: strongest at the lower left behind the text, a light floor along the bottom for the reference */
+.mtfe-rh__shade {
+    z-index: -1;
+    opacity: var(--mtfe-rh-shade);
+    background:
+        radial-gradient(ellipse 85% 90% at 0% 100%, var(--mtfe-rh-shade-color) 0%, transparent 70%),
+        linear-gradient(to top, var(--mtfe-rh-shade-color) 0%, transparent 50%);
+}
+
+.mtfe-rh__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px) clamp(48px, 7vh, 88px);
+    box-sizing: content-box;
+}
+
+.mtfe-rh__content {
+    max-width: 1060px;
+}
+
+.mtfe-rh__label {
+    margin: 0 0 18px;
+    font-family: var(--mtfe-site-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--mtfe-rh-label);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+.elementor-widget-mtfe-residence-hero .mtfe-rh__title {
+    margin: 0;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(44px, 5.2vw, 80px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--mtfe-rh-text);
+    text-wrap: balance;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.3);
+}
+
+.mtfe-rh__text {
+    max-width: 34em;
+    margin: 22px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--mtfe-rh-text);
+    opacity: 0.88;
+}
+
+.mtfe-rh__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    margin-top: 32px;
+    padding: 0 26px;
+    border-radius: 4px;
+    background: var(--mtfe-rh-btn-bg);
+    color: var(--mtfe-rh-btn-text);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mtfe-rh__btn:hover,
+.mtfe-rh__btn:focus-visible {
+    background: var(--mtfe-rh-btn-bg-hover);
+    color: var(--mtfe-rh-btn-text-hover);
+}
+
+.mtfe-rh__btn:focus-visible {
+    outline: 2px solid var(--mtfe-rh-text);
+    outline-offset: 3px;
+}
+
+.mtfe-rh__btn svg {
+    transition: transform 0.25s ease;
+}
+
+.mtfe-rh__btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* discreet property name / listing reference, lower right */
+.mtfe-rh__ref {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--mtfe-rh-text);
+    opacity: 0.8;
+}
+
+.mtfe-rh__ref-name {
+    font-family: "Bodoni Moda", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.mtfe-rh__ref-code {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* right column: pager above the property reference */
+.mtfe-rh__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.mtfe-rh__pager {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--mtfe-rh-text);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+
+.mtfe-rh__count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+}
+
+.mtfe-rh__bar {
+    position: relative;
+    width: 96px;
+    height: 1px;
+    background: rgba(245, 242, 237, 0.3);
+    overflow: hidden;
+}
+
+.mtfe-rh__bar-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--mtfe-rh-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.mtfe-rh.is-counting .mtfe-rh__bar-fill {
+    animation: mtfe-rh-progress var(--mtfe-rh-interval, 7000ms) linear both;
+}
+
+@keyframes mtfe-rh-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.elementor-widget-mtfe-residence-hero .mtfe-rh__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(245, 242, 237, 0.4);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mtfe-rh-text);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.elementor-widget-mtfe-residence-hero .mtfe-rh__toggle:hover,
+.elementor-widget-mtfe-residence-hero .mtfe-rh__toggle:focus-visible {
+    background: rgba(245, 242, 237, 0.14);
+    border-color: var(--mtfe-rh-text);
+}
+
+.mtfe-rh__i-play,
+.mtfe-rh.is-paused .mtfe-rh__i-pause {
+    display: none;
+}
+
+.mtfe-rh.is-paused .mtfe-rh__i-play {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-rh__toggle,
+    .mtfe-rh__bar {
+        display: none !important;
+    }
+    .mtfe-rh__img.is-kb {
+        animation: none;
+    }
+}
+
+/* brief fades and a subtle image reveal; nothing moves for reduced-motion visitors */
+@media (prefers-reduced-motion: no-preference) {
+    .mtfe-rh.is-animated:not(.has-intro) .mtfe-rh__media {
+        animation: mtfe-rh-reveal 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+    .mtfe-rh.is-animated .mtfe-rh__label,
+    .mtfe-rh.is-animated .mtfe-rh__title,
+    .mtfe-rh.is-animated .mtfe-rh__text,
+    .mtfe-rh.is-animated .mtfe-rh__btn,
+    .mtfe-rh.is-animated .mtfe-rh__side {
+        animation: mtfe-rh-fade 0.8s ease-out both;
+    }
+    .mtfe-rh.is-animated .mtfe-rh__label { animation-delay: 0.25s; }
+    .mtfe-rh.is-animated .mtfe-rh__title { animation-delay: 0.35s; }
+    .mtfe-rh.is-animated .mtfe-rh__text { animation-delay: 0.5s; }
+    .mtfe-rh.is-animated .mtfe-rh__btn { animation-delay: 0.62s; }
+    .mtfe-rh.is-animated .mtfe-rh__side { animation-delay: 0.8s; }
+}
+
+@keyframes mtfe-rh-reveal {
+    from { transform: scale(1.06); opacity: 0.4; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mtfe-rh-fade {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* tablets */
+@media (max-width: 1024px) {
+    .elementor-widget-mtfe-residence-hero .mtfe-rh__title {
+        font-size: clamp(44px, 7vw, 68px) !important;
+    }
+}
+
+/* phones: smaller heading so the house stays visible, reference moves above the text */
+@media (max-width: 767px) {
+    .mtfe-rh {
+        min-height: 520px;
+    }
+    .mtfe-rh__shade {
+        background: linear-gradient(to top, var(--mtfe-rh-shade-color) 0%, var(--mtfe-rh-shade-color) 18%, transparent 62%);
+    }
+    .mtfe-rh__inner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 18px;
+        padding-bottom: 36px;
+        box-sizing: border-box;
+    }
+    .mtfe-rh__label {
+        margin-bottom: 12px;
+        font-size: 11px;
+    }
+    body .elementor-widget-mtfe-residence-hero .mtfe-rh__title {
+        font-size: 38px !important;
+        line-height: 1.06 !important;
+    }
+    .mtfe-rh__content {
+        max-width: none;
+    }
+    .mtfe-rh__text {
+        margin-top: 14px;
+        font-size: 16px;
+    }
+    .mtfe-rh__btn {
+        margin-top: 22px;
+        min-height: 50px;
+    }
+    .mtfe-rh__side {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 12px;
+    }
+    .mtfe-rh__bar {
+        display: none;
+    }
+    .mtfe-rh__pager {
+        gap: 10px;
+        flex: none;
+    }
+    .mtfe-rh__count,
+    .mtfe-rh__ref-name,
+    .mtfe-rh__ref-code {
+        white-space: nowrap;
+    }
+    .mtfe-rh__ref {
+        min-width: 0;
+        flex-wrap: wrap;
+        row-gap: 2px;
+    }
+    .mtfe-rh__ref {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 10px;
+        text-align: left;
+    }
+    .mtfe-rh__ref-name {
+        font-size: 15px;
+    }
+}
+
+/* cut-out reveal on load: the first photo stays hidden until the script slides it in as slices
+   (falls back to a plain fade after 5 s if the script never runs) */
+.mtfe-rh.has-intro:not(.is-intro-done) .mtfe-rh__slide.is-active {
+    opacity: 0;
+    animation: mtfe-rh-intro-fallback 0.6s ease 5s forwards;
+}
+
+@keyframes mtfe-rh-intro-fallback {
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mtfe-rh.has-intro.is-animated .mtfe-rh__label { animation-delay: 0.55s; }
+    .mtfe-rh.has-intro.is-animated .mtfe-rh__title { animation-delay: 0.7s; }
+    .mtfe-rh.has-intro.is-animated .mtfe-rh__text { animation-delay: 0.85s; }
+    .mtfe-rh.has-intro.is-animated .mtfe-rh__btn { animation-delay: 1s; }
+    .mtfe-rh.has-intro.is-animated .mtfe-rh__side { animation-delay: 1.2s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-rh.has-intro .mtfe-rh__slide.is-active {
+        opacity: 1;
+        animation: none;
+    }
+}

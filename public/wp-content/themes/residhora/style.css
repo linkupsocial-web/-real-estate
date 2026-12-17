@@ -1,0 +1,25 @@
+/**
+* Theme Name: Residhora
+* Theme URI: https://modeltheme.com/residhora
+* Description: Residhora is a single property and real estate development WordPress theme. Present one home with a full-screen hero, key facts, living spaces, gallery, floor plans, location and viewing requests, or a developer with projects, process and team, using two purpose-built homepages: Single Property and Real Estate Development.
+* Version: 1.0.0
+* Requires at least: 5.9
+* Requires PHP: 7.0
+* Author: ModelTheme
+* Author URI: https://modeltheme.com/
+* License: GNU General Public License v2 or later
+* License URI: http://www.gnu.org/licenses/gpl-2.0.html
+* Domain Path: /languages
+* Text Domain: residhora
+* Tested up to: 8.0
+* Copyright 2026 ModelTheme
+* Tags: one-column, two-columns, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, full-width-template
+* 
+* This theme, like WordPress, is licensed under the GPL.
+* Use it to make something cool, have fun, and share what you've learned with others.
+*/
+
+
+aside.mt-service-sidebar a.mt-service-btn.mt-service-btn--full {
+    color: #fff;
+}

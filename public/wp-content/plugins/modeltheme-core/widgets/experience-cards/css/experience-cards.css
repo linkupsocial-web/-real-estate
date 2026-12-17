@@ -1,0 +1,296 @@
+/* MT - Experience Cards: large image cards with title, description and link */
+.mtfe-xc {
+    --xc-cols: 3;
+    --xc-h: 560px;
+    --xc-title: #16191D;
+    --xc-kicker: #3A5F86;
+    --xc-intro: #5C6066;
+    --xc-card-text: #F5F2ED;
+    --xc-accent: #B9C8D8;
+    --xc-shade: rgba(14, 16, 19, 0.86);
+}
+
+.mtfe-xc *,
+.mtfe-xc *::before,
+.mtfe-xc *::after {
+    box-sizing: border-box;
+}
+
+.mtfe-xc__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 24px 64px;
+    margin-bottom: 44px;
+}
+
+.mtfe-xc .mtfe-xc__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    color: var(--xc-kicker);
+    font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.mtfe-xc .mtfe-xc__kicker::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+}
+
+.mtfe-xc .mtfe-xc__title {
+    margin: 0;
+    color: var(--xc-title);
+    font-family: var(--mtfe-site-font-h2, "Outfit", sans-serif);
+    font-size: clamp(36px, 3.6vw, 56px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.mtfe-xc .mtfe-xc__intro {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--xc-intro);
+    font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.mtfe-xc__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--xc-cols), minmax(0, 1fr));
+    gap: 22px;
+}
+
+.mtfe-xc__card {
+    position: relative;
+    min-height: var(--xc-h);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #22272C;
+    isolation: isolate;
+}
+
+.mtfe-xc__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mtfe-xc__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 120px;
+    background: linear-gradient(160deg, #22272C 0%, #2C4A6B 100%);
+    color: rgba(245, 242, 237, 0.45);
+}
+
+.mtfe-xc__placeholder svg {
+    width: 52px;
+    height: 52px;
+}
+
+/* readable text band over any photo */
+.mtfe-xc__card::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0 0;
+    z-index: 1;
+    background: linear-gradient(to bottom, rgba(14, 16, 19, 0), var(--xc-shade));
+    pointer-events: none;
+}
+
+.mtfe-xc__body {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 30px 30px 32px;
+    color: var(--xc-card-text);
+}
+
+.mtfe-xc__num {
+    color: var(--xc-accent);
+    font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.mtfe-xc .mtfe-xc__card-title {
+    margin: 0;
+    color: var(--xc-card-text);
+    font-family: var(--mtfe-site-font-h2, "Outfit", sans-serif);
+    font-size: clamp(28px, 2.4vw, 36px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.mtfe-xc .mtfe-xc__text {
+    max-width: 24rem;
+    margin: 0;
+    color: rgba(245, 242, 237, 0.84);
+    font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.mtfe-xc a.mtfe-xc__link,
+.mtfe-xc a.mtfe-xc__link:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    margin-top: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--xc-accent);
+    color: var(--xc-card-text);
+    font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mtfe-xc__link svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.3s ease;
+}
+
+/* the whole card is clickable through the link */
+.mtfe-xc__stretch {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.mtfe-xc__card:hover .mtfe-xc__img {
+    transform: scale(1.04);
+}
+
+.mtfe-xc__card:hover .mtfe-xc__link svg {
+    transform: translateX(4px);
+}
+
+.mtfe-xc__card:focus-within {
+    outline: 2px solid var(--xc-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+    .mtfe-xc {
+        --xc-cols: 2;
+    }
+    .mtfe-xc__head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .mtfe-xc {
+        --xc-cols: 1;
+        --xc-h: 440px;
+    }
+    .mtfe-xc__head {
+        margin-bottom: 28px;
+    }
+    .mtfe-xc__body {
+        padding: 24px 22px 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-xc__img,
+    .mtfe-xc__link svg {
+        transition: none;
+    }
+}
+
+/* the theme forces h3 to 28px !important on phones; keep this widget's sizes */
+@media (max-width: 767px) {
+    .mtfe-xc h3.mtfe-xc__card-title {
+        font-size: 28px !important;
+        line-height: 1.12 !important;
+    }
+}
+
+/* ===== hover ===== */
+.mtfe-xc__card { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease; }
+.mtfe-xc__card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(14, 16, 19, 0.22); }
+.mtfe-xc__card::after { transition: opacity 0.5s ease; }
+.mtfe-xc__body { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.mtfe-xc__card:hover .mtfe-xc__body { transform: translateY(-6px); }
+.mtfe-xc a.mtfe-xc__link { background: linear-gradient(var(--xc-accent), var(--xc-accent)) left bottom / 0 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease; }
+.mtfe-xc__card:hover a.mtfe-xc__link { background-size: 100% 1px; color: var(--xc-accent); }
+.mtfe-xc__num { transition: letter-spacing 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.mtfe-xc__card:hover .mtfe-xc__num { letter-spacing: 0.3em; }
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-dh *, .mtfe-qi *, .mtfe-xc *, .mtfe-xc__card, .mtfe-ms *, .mtfe-sm *, .mtfe-sm__card, .mtfe-es * {
+        transition: none !important;
+        animation: none !important;
+    }
+    .mtfe-xc__card:hover, .mtfe-sm__card:hover { transform: none !important; }
+}
+
+/* ===== icon badge + info chip ===== */
+.mtfe-xc__icon { position: absolute; top: 22px; left: 22px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border: 1px solid rgba(245, 242, 237, 0.35); border-radius: 50%; background: rgba(22, 25, 29, 0.45); color: #F5F2ED; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.mtfe-xc__icon svg { width: 25px; height: 25px; }
+.mtfe-xc__card:hover .mtfe-xc__icon { background: #2C4A6B; transform: rotate(-10deg) scale(1.06); }
+.mtfe-xc__chip { position: absolute; top: 30px; right: 22px; z-index: 2; padding: 8px 14px; border-radius: 4px; background: rgba(245, 242, 237, 0.92); color: #16191D; font-family: var(--mtfe-site-font-body, "Plus Jakarta Sans", sans-serif); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+
+/* ===== bar skin (generated by gen_bar_css.py) ===== */
+.residhora-skin-bar .mtfe-xc {
+    --xc-title: #1A1E24;
+    --xc-kicker: #7D6446;
+    --xc-intro: #5E5A55;
+    --xc-card-text: #F2EFEA;
+    --xc-accent: #B49A7A;
+    --xc-shade: rgba(15, 18, 22, 0.86);
+}
+.residhora-skin-bar .mtfe-xc__card {
+    background: #262B32;
+}
+.residhora-skin-bar .mtfe-xc__placeholder {
+    background: linear-gradient(160deg, #262B32 0%, #B49A7A 100%);
+    color: rgba(242, 239, 234, 0.45);
+}
+.residhora-skin-bar .mtfe-xc__card::after {
+    background: linear-gradient(to bottom, rgba(15, 18, 22, 0), var(--xc-shade));
+}
+.residhora-skin-bar .mtfe-xc .mtfe-xc__text {
+    color: rgba(242, 239, 234, 0.84);
+}
+.residhora-skin-bar .mtfe-xc__card:hover {
+    box-shadow: 0 30px 60px rgba(15, 18, 22, 0.22);
+}
+.residhora-skin-bar .mtfe-xc__icon {
+    border: 1px solid rgba(242, 239, 234, 0.35);
+    background: rgba(26, 30, 36, 0.45);
+    color: #F2EFEA;
+}
+.residhora-skin-bar .mtfe-xc__card:hover .mtfe-xc__icon {
+    background: #B49A7A;
+}
+.residhora-skin-bar .mtfe-xc__chip {
+    background: rgba(242, 239, 234, 0.92);
+    color: #1A1E24;
+}
+/* ===== /bar skin ===== */
